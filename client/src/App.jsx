@@ -4,6 +4,7 @@ import HomePage from "./pages/HomePage";
 import CreateProductPage from "./pages/CreateProductPage";
 import ViewProductPage from "./pages/ViewProductPage";
 import EditProductPage from "./pages/EditProductPage";
+import NotFoundPage from "./pages/NotFoundPage";
 
 function App() {
   return (
@@ -14,7 +15,7 @@ function App() {
           <Route path="/product/create" element={<CreateProductPage />} />
           <Route path="/product/view/:id" element={<ViewProductPage />} />
           <Route path="/product/edit/:id" element={<EditProductPage />} />
-          {/* <Route path="*" element={<NotFoundPage />} /> */}
+          <Route path="*" element={<NotFoundPage />} /> 
         </Routes>
       </BrowserRouter>
     </div>
