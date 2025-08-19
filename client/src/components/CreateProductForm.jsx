@@ -1,16 +1,34 @@
+import { useState, useEffect } from "react";
+import axios from "axios";
+
 function CreateProductForm() {
+  const [name, setName] = useState("");
+  const [image, setImage] = useState("");
+  const [price, setPrice] = useState("");
+  const [description, setDescription] = useState("");
+
+  async function createProduct() {
+    const response = await axios.post("http://localhost:4001/products", {
+      name,
+      image,
+      price,
+      description,
+    });
+  }
+
   return (
-    <form className="product-form">
+    <form className="product-form" onSubmit={createProduct}>
       <h1>Create Product Form</h1>
       <div className="input-container">
         <label>
           Name
           <input
             id="name"
+            value={name}
             name="name"
             type="text"
             placeholder="Enter name here"
-            onChange={() => {}}
+            onChange={(e) => setName(e.target.value)}
           />
         </label>
       </div>
@@ -19,10 +37,11 @@ function CreateProductForm() {
           Image Url
           <input
             id="image"
+            value={image}
             name="image"
             type="text"
             placeholder="Enter image url here"
-            onChange={() => {}}
+            onChange={(e) => setImage(e.target.value)}
           />
         </label>
       </div>
@@ -31,10 +50,11 @@ function CreateProductForm() {
           Price
           <input
             id="price"
+            value={price}
             name="price"
             type="number"
             placeholder="Enter price here"
-            onChange={() => {}}
+            onChange={(e) => setPrice(e.target.value)}
           />
         </label>
       </div>
@@ -43,10 +63,11 @@ function CreateProductForm() {
           Description
           <textarea
             id="description"
+            value={description}
             name="description"
             type="text"
             placeholder="Enter description here"
-            onChange={() => {}}
+            onChange={(e) => setDescription(e.target.value)}
             rows={4}
             cols={30}
           />
